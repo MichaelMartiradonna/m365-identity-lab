@@ -1,0 +1,60 @@
+{
+  "_comment": "Sanitized Conditional Access policy reference templates (Microsoft Graph schema). Replace placeholder group IDs only in your private local session; never commit real tenant or group GUIDs.",
+  "tenantId": "00000000-0000-0000-0000-000000000000",
+  "policies": [
+    {
+      "displayName": "CA01 - Require MFA for All Users (Exclude Break-Glass)",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "users": {
+          "includeUsers": ["All"],
+          "excludeGroups": ["<SG_BREAKGLASS_ADMINS_GROUP_ID>"]
+        },
+        "applications": {
+          "includeApplications": ["All"]
+        },
+        "clientAppTypes": ["all"]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": ["mfa"]
+      }
+    },
+    {
+      "displayName": "CA02 - Block Legacy Authentication Protocols",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "users": {
+          "includeUsers": ["All"],
+          "excludeGroups": ["<SG_BREAKGLASS_ADMINS_GROUP_ID>"]
+        },
+        "applications": {
+          "includeApplications": ["All"]
+        },
+        "clientAppTypes": ["exchangeActiveSync", "other"]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": ["block"]
+      }
+    },
+    {
+      "displayName": "CA03 - Require Compliant Device for Corporate Apps (Pilot)",
+      "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "users": {
+          "includeGroups": ["<SG_PILOT_MDM_DEVICES_GROUP_ID>"],
+          "excludeGroups": ["<SG_BREAKGLASS_ADMINS_GROUP_ID>"]
+        },
+        "applications": {
+          "includeApplications": ["Office365"]
+        },
+        "clientAppTypes": ["browser", "mobileAppsAndDesktopClients"]
+      },
+      "grantControls": {
+        "operator": "OR",
+        "builtInControls": ["compliantDevice"]
+      }
+    }
+  ]
+}

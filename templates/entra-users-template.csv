@@ -1,0 +1,6 @@
+Name,UserPrincipalName,InitialPassword,BlockSignIn,FirstName,LastName,JobTitle,Department,UsageLocation
+Alex Mercer (Lab),alex.mercer@contoso-lab.example.invalid,<GENERATE_RANDOM_TEMP_PASSWORD>,No,Alex,Mercer,Software Engineer,Engineering,US
+Jordan Patel (Lab),jordan.patel@contoso-lab.example.invalid,<GENERATE_RANDOM_TEMP_PASSWORD>,No,Jordan,Patel,Operations Specialist,Operations,US
+Taylor Brooks (Lab),taylor.brooks@contoso-lab.example.invalid,<GENERATE_RANDOM_TEMP_PASSWORD>,No,Taylor,Brooks,IT Helpdesk Technician,IT Support,US
+Morgan Lee (Lab),morgan.lee@contoso-lab.example.invalid,<GENERATE_RANDOM_TEMP_PASSWORD>,No,Morgan,Lee,Endpoint Administrator,IT Infrastructure,US
+BG-Emergency-01,bg.emergency01@contoso-lab.example.invalid,<GENERATE_32CHAR_BREAKGLASS_SECRET>,No,BreakGlass,Emergency01,Emergency Access Account,IT Security,US

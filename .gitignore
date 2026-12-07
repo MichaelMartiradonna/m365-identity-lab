@@ -1,0 +1,24 @@
+# Private raw screenshots (ALWAYS keep unredacted captures out of git)
+raw-screenshots/
+*.raw.png
+*.unredacted.*
+
+# Local secrets, tenant exports, and PowerShell/Graph session caches
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.cer
+secrets/
+exports/
+tenant-private/
+
+# Python cache & local artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

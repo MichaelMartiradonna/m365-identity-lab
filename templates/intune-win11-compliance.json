@@ -1,0 +1,34 @@
+{
+  "_comment": "Sanitized Microsoft Intune Windows 10/11 compliance policy baseline reference.",
+  "@odata.type": "#microsoft.graph.windows10CompliancePolicy",
+  "displayName": "COMP-Win11-Baseline-Lab",
+  "description": "Baseline Windows 11 endpoint compliance policy for isolated lab VMs.",
+  "bitLockerEnabled": true,
+  "secureBootEnabled": true,
+  "codeIntegrityEnabled": true,
+  "storageRequireEncryption": true,
+  "osMinimumVersion": "10.0.22621",
+  "firewallEnabled": true,
+  "defenderEnabled": true,
+  "rtpEnabled": true,
+  "scheduledActionsForRule": [
+    {
+      "ruleName": "PasswordRequired",
+      "scheduledActionConfigurations": [
+        {
+          "actionType": "block",
+          "gracePeriodHours": 0,
+          "notificationTemplateId": ""
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "target": {
+        "@odata.type": "#microsoft.graph.groupAssignmentTarget",
+        "groupId": "<SG_PILOT_MDM_DEVICES_GROUP_ID>"
+      }
+    }
+  ]
+}
