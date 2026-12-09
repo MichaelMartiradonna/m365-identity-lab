@@ -1,6 +1,6 @@
 # Microsoft 365 / Entra ID / Intune Identity & MDM Lab
 
-> **Status:** Sanitized runbook, policy templates, and pre-publish redaction gate are complete and tested offline. Live tenant provisioning and redacted screenshot captures are pending final tenant setup (no live tenant claims are made until verified screenshots are added).
+> **Status:** Verified live in a Microsoft 365 Business Premium trial tenant (2026-12-09, recurring billing disabled = `$0.00`). Provisioned reproducibly via Microsoft Graph PowerShell ([scripts/setup_m365_lab.ps1](scripts/setup_m365_lab.ps1)) with 7 redacted screenshots below and automated zero-PII sanitization CI (`6/6` tests passing, `0` leaks). Intune compliance and endpoint security profiles were scoped and assigned to `SG-Pilot-MDM-Devices` without enrolling a personal workstation.
 
 A structured, reproducible **Microsoft 365, Microsoft Entra ID, and Microsoft Intune** enterprise administration lab demonstrating identity lifecycle management, least-privilege RBAC, Zero Trust Conditional Access, Enterprise Application SSO, and Windows 11 MDM device compliance — built with strict **zero-PII / zero-tenant-leak** documentation hygiene.
 
@@ -41,7 +41,27 @@ flowchart TB
 | [docs/03-intune-compliance.md](docs/03-intune-compliance.md) | Isolated Windows 11 VM enrollment, Intune compliance baseline, non-compliance actions, and CA03 enforcement |
 | [docs/04-screenshot-redaction-checklist.md](docs/04-screenshot-redaction-checklist.md) | Exact screenshot checklist and mandatory PII/Tenant-ID redaction rules before publishing |
 | [templates/](templates/) | Sanitized bulk-user CSV, Conditional Access policy JSON reference, and Intune compliance baseline JSON |
+| [scripts/setup_m365_lab.ps1](scripts/setup_m365_lab.ps1) | Idempotent Microsoft Graph PowerShell (`Connect-MgGraph` + `Invoke-MgGraphRequest`) Identity-as-Code script that provisions the entire lab cleanly with zero hardcoded secrets |
 | [scripts/check_sanitization.py](scripts/check_sanitization.py) | Automated pre-commit / CI scanner verifying zero real tenant GUIDs, personal emails, or unredacted tokens |
+
+## Verified Live Tenant Proof (2026-12-09, Redacted)
+
+All tenant IDs, Object IDs, `.onmicrosoft.com` domains, and admin UPNs are redacted with solid black boxes prior to commit:
+
+1. **Entra ID Security & Dynamic Groups (`SG-*` including Dynamic `SG-Engineering`):**
+   ![Redacted Entra ID groups list showing 5 SG-* lab groups including Dynamic SG-Engineering](docs/screenshots/01-entra-users-groups.png)
+2. **Least-Privilege Entra RBAC (`Helpdesk Administrator` assigned):**
+   ![Redacted Entra ID Roles and administrators showing Helpdesk Administrator assignment](docs/screenshots/02-entra-rbac-roles.png)
+3. **Zero Trust Conditional Access Policies (`CA01` MFA On, `CA02` Block Legacy Auth On, `CA03` Compliant Device Report-Only):**
+   ![Redacted Conditional Access policies list showing CA01, CA02, and CA03](docs/screenshots/03-conditional-access-policies.png)
+4. **Conditional Access `What If` Evaluation (`Alex Mercer (Lab)` → `Office 365 Exchange Online` on Windows Browser):**
+   ![Redacted Conditional Access What If results proving CA01 and CA03 evaluate cleanly](docs/screenshots/04-conditional-access-whatif.png)
+5. **Enterprise Application SSO (`Lab-SSO-Demo-App`, `Assignment required = Yes`, `SG-Engineering` assigned):**
+   ![Redacted Enterprise Application Lab-SSO-Demo-App Users and groups assignment](docs/screenshots/05-enterprise-app-sso.png)
+6. **Intune Windows 11 Compliance Policy (`COMP-Win11-Baseline-Lab`):**
+   ![Redacted Intune Windows 11 compliance policy COMP-Win11-Baseline-Lab](docs/screenshots/06-intune-compliance-policy.png)
+7. **Intune Windows 11 Endpoint Security / Firewall Profile (`CFG-Win11-Security-Baseline-Lab`):**
+   ![Redacted Intune Windows 11 Endpoint Protection configuration profile CFG-Win11-Security-Baseline-Lab](docs/screenshots/07-intune-mdm-scope-config.png)
 
 ## Sanitization & Security Guarantees
 

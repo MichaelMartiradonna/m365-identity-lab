@@ -25,10 +25,10 @@
 
 | # | Filename | Portal View to Capture | Status |
 |---|---|---|---|
-| 1 | `01-entra-users-groups.png` | Entra ID → Groups (`SG-*`) & Dynamic Group rule syntax | `[ ]` Pending live tenant |
-| 2 | `02-entra-rbac-roles.png` | Entra ID → Roles & admins (`Helpdesk Admin` + `Intune Admin`) | `[ ]` Pending live tenant |
-| 3 | `03-conditional-access-policies.png` | Entra ID → Conditional Access policy list (`CA01`, `CA02`, `CA03`) | `[ ]` Pending live tenant |
-| 4 | `04-conditional-access-whatif.png` | Conditional Access → What If output (MFA + Legacy Auth Block + Break-Glass exclusion) | `[ ]` Pending live tenant |
-| 5 | `05-enterprise-app-sso.png` | Enterprise Application → SAML SSO claims & `Assignment required = Yes` | `[ ]` Pending live tenant |
-| 6 | `06-intune-compliance-policy.png` | Intune → `COMP-Win11-Baseline-Lab` settings & assignment | `[ ]` Pending live tenant |
-| 7 | `07-intune-device-compliance-status.png` | Intune → Enrolled Windows 11 VM `Compliant` status (or CA03 Sign-In log) | `[ ]` Pending live tenant |
+| 1 | `01-entra-users-groups.png` | Entra ID → Groups (`SG-*`) & Dynamic Group membership type | `[x]` Captured & redacted (2026-12-09) |
+| 2 | `02-entra-rbac-roles.png` | Entra ID → Roles & admins (`Helpdesk Administrator` assignment) | `[x]` Captured & redacted (2026-12-09) |
+| 3 | `03-conditional-access-policies.png` | Entra ID → Conditional Access policy list (`CA01`, `CA02`, `CA03`) | `[x]` Captured & redacted (2026-12-09) |
+| 4 | `04-conditional-access-whatif.png` | Conditional Access → What If output (`Alex Mercer (Lab)` → `CA01` + `CA03`) | `[x]` Captured & redacted (2026-12-09) |
+| 5 | `05-enterprise-app-sso.png` | Enterprise Application → `Lab-SSO-Demo-App` (`SG-Engineering` group assignment) | `[x]` Captured & redacted (2026-12-09) |
+| 6 | `06-intune-compliance-policy.png` | Intune → `COMP-Win11-Baseline-Lab` Windows 11 compliance policy | `[x]` Captured & redacted (2026-12-09) |
+| 7 | `07-intune-mdm-scope-config.png` | Intune → `CFG-Win11-Security-Baseline-Lab` Endpoint Protection profile | `[x]` Captured & redacted (2026-12-09) |
